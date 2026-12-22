@@ -6,7 +6,7 @@ $meta = Get-ChildItem $kits -Filter Windows.winmd -Recurse | Where-Object FullNa
 if (!$meta) {throw 'Windows 10 SDK metadata missing'}
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $refs = 'System','Microsoft.CSharp','System.Core','System.Drawing','System.Windows.Forms','System.Xaml','System.Speech','System.Web.Extensions','System.Xml','System.Xml.Linq','WindowsBase','PresentationCore','PresentationFramework','UIAutomationTypes','UIAutomationClient','System.Runtime.WindowsRuntime','Facades\System.Runtime','Facades\System.Runtime.InteropServices.WindowsRuntime','Facades\System.Threading.Tasks'
-$options = @('/noconfig','/nologo','/target:winexe','/main:JarvisOrb','/platform:x64','/codepage:65001','/optimize+','/out:out\Jarvis-Fusion-6.5.1.exe',"/reference:$($meta.FullName)")
+$options = @('/unsafe+','/noconfig','/nologo','/target:winexe','/main:JarvisOrb','/platform:x64','/codepage:65001','/optimize+','/out:out\Jarvis-Fusion-6.5.1.exe',"/reference:$($meta.FullName)")
 foreach ($ref in $refs) {
   $item = Join-Path $fx "$ref.dll"
   if ($ref -eq 'System.Runtime.WindowsRuntime') { $item = Join-Path (Split-Path (Split-Path $fx)) '.NETCore\v4.5\System.Runtime.WindowsRuntime.dll'
