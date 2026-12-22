@@ -13,11 +13,24 @@ Windows desktop assistant with a C# / WPF interface and a Python backend for voi
 | `backend/jarvis/` | Configuration, audio, app control and remote pairing |
 | `engine63/` | Fusion modules for planning, verification, device controls and study tools |
 
-## What is missing
+## Try the Python backend on Windows
 
-The launcher checks for a separate Mark II directory containing `main.py`, `jarvis/app.py` and `.venv/Scripts/python.exe`. The export includes the packaged backend but lacks the Mark II entry point. Recreate the virtual environment locally from reviewed dependencies.
+This is a development setup for Mark II. The Fusion desktop executable still needs a separate build.
 
-Before building, recover the original build commands and embedded resource names, dependency manifest, required assets and test suite. Confirm whether empty package initializers were omitted by the text export. Compare with the original source before tagging a release.
+1. Use a fresh checkout and a supported Python version (3.11–3.13). Start with Python 3.11 for compatibility.
+2. Open `backend` and run `install.bat`. It creates a virtual environment, installs dependencies and offers optional speech downloads. NVIDIA detection also triggers GPU dependency installation.
+3. Press Enter to skip provider setup or enter a key at the hidden prompt. The replacement setup wizard creates a **plaintext** local `.env` only if one does not already exist. Run `JARVIS Setup.bat` to revisit setup.
+4. Run `Start JARVIS.bat` for the console with microphone, HUD and phone remote disabled. Use Ctrl+C to stop. This is a live assistant with desktop tools, not an isolated demo.
+
+The installer checks dependency consistency and launcher imports. It does not verify provider access or full desktop operation. The original `main.py` has different defaults from the console shortcut.
+
+## Before packaging Fusion
+
+Recover the Windows build commands, embedded resource names, test suite and missing `backend/jarvis/web` assets for the HUD and phone remote. Verify the launcher against the backend folder and compare the reconstructed files with the originals. Test installation and removal on a clean Windows account.
+
+## Attribution
+
+The supplied Mark II code carries the [MIT notice from archibuildstudio](backend/LICENSE). Preserve the notice with distributed copies. The separately downloaded Hey Jarvis model is identified by the supplied notice as CC BY-NC-SA 4.0 (non-commercial). It is not bundled here.
 
 ## Privacy and device access
 

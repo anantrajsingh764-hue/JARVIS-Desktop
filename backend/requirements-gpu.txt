@@ -1,0 +1,4 @@
+# Optional: NVIDIA GPU speech recognition (much faster with the medium.en model).
+# Installed automatically by install.bat when an NVIDIA GPU is found.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12>=9,<10
