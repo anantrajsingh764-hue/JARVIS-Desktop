@@ -1,28 +1,17 @@
-# JARVIS Desktop
+# JARVIS Fusion 6.5.1
 
-JARVIS is a Windows assistant for controlling apps, navigating the desktop and managing music with voice commands.
+A Windows desktop assistant for voice commands, music playback and app control.
 
-**Version 6.5 · Release preparation**  
-This repository contains project documentation and Git exclusions. The application source and installer are pending review.
+[Download JARVIS-Setup.exe](https://github.com/anantrajsingh764-hue/JARVIS-Desktop/releases/download/v6.5.1-preview.1/JARVIS-Setup.exe) · [Preview notes and checksum](https://github.com/anantrajsingh764-hue/JARVIS-Desktop/releases/tag/v6.5.1-preview.1) · [Source for this build](https://github.com/anantrajsingh764-hue/JARVIS-Desktop/tree/v6.5.1-preview.1)
 
-## Example commands
+## Get started
 
-- “Open Paint and draw a blue rectangle.”
-- “Open Apple Music and shuffle my playlist.”
-- “Move the active window to the left.”
+1. Run the unsigned preview installer on 64-bit Windows. Keep backend preparation selected.
+2. Stay online while dependencies install. You can skip optional speech models and API key entry.
+3. Open **JARVIS Fusion** from Start. Try opening Paint or pausing music before testing more complex commands.
 
-These examples describe intended workflows. They still need testing on a clean Windows installation.
+## Privacy and limitations
 
-## Privacy and control
+Keys are stored locally in a plaintext `.env` file. Keep it private. Review the selected AI provider’s data settings before sharing screen or microphone content. Generated environments and personal settings remain after uninstall.
 
-Desktop automation can interact with whatever is visible in the active window. Close sensitive windows before testing. Use a blank document for mouse and keyboard tests, and verify the destination before sending a message.
-
-Keep API keys, personal settings, recordings and session history on your own computer. Review what each AI provider receives before enabling voice or screen access.
-
-## Before releasing 6.5
-
-- [ ] Review the source and third-party licenses. Scan staged files for secrets and personal data.
-- [ ] Provide a configuration template and first-run setup for each user's own keys.
-- [ ] Test cancellation, foreground window checks and confirmation before sending messages.
-- [ ] Verify installation, startup and removal on a clean Windows account.
-- [ ] Add setup instructions, screenshots and a short demo using sample data.
+OpenSky is unavailable and web controls are simplified. The optional Hey Jarvis wake-word model is for non-commercial use under CC BY-NC-SA 4.0. See the [Mark II license](https://github.com/anantrajsingh764-hue/JARVIS-Desktop/blob/v6.5.1-preview.1/backend/LICENSE).
