@@ -9,11 +9,14 @@ $refs = 'System','System.Core','System.Drawing','System.Windows.Forms','System.X
 $options = @('/nologo','/target:winexe','/main:JarvisOrb','/platform:x64','/codepage:65001','/optimize+','/out:out\Jarvis-Fusion-6.5.1.exe',"/reference:$($meta.FullName)")
 foreach ($ref in $refs) {
   $item = Join-Path $fx "$ref.dll"
+  if ($ref -eq 'System.Runtime.WindowsRuntime') { $item = Join-Path (Split-Path (Split-Path $fx)) '.NETCore\v4.5\System.Runtime.WindowsRuntime.dll'
+    if (!(Test-Path $item)) { $item = (Get-ChildItem "$env:windir\Microsoft.NET\assembly" -Recurse -Filter System.Runtime.WindowsRuntime.dll | Select-Object -First 1).FullName }
+  }
   if (!(Test-Path $item)) {throw "Missing reference $item"}
   $options += "/reference:$item"
 }
 $options += '/resource:Orb.xaml,view','/resource:Buttons.xaml,buttons54','/resource:AuroraWindow.xaml,auroraview','/resource:StarkHud.xaml,starkview','/resource:bridge.py,bridge'
-$options += (Get-ChildItem -File -Filter '*.cs' | Where-Object Name -NotIn 'Probe.cs','Orb.cs' | Select-Object -ExpandProperty Name)
+$options += (Get-ChildItem -File -Filter '*.cs' | Where-Object Name -NE 'Probe.cs' | Select-Object -ExpandProperty Name)
 New-Item -ItemType Directory -Force out | Out-Null
 & $csc @options
 if ($LASTEXITCODE) {throw 'C# compilation failed'}
