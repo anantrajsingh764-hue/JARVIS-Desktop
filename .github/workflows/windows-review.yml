@@ -1,0 +1,29 @@
+name: Windows review build
+on:
+  push:
+    branches: ['review/fusion-6.5.1']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Python
+        run: python -m compileall -q backend engine63 bridge.py
+      - name: Build Windows package
+        if: hashFiles('packaging/build.ps1') != ''
+        shell: powershell
+        run: ./packaging/build.ps1
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('out/JARVIS-Setup.exe') != ''
+        with:
+          name: JARVIS-Windows-Review
+          path: out/JARVIS-Setup.exe
+          retention-days: 7
