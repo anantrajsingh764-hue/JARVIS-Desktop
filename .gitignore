@@ -1,0 +1,59 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+settings.toml
+settings.local.*
+config.local.*
+secrets.*
+credentials*.json
+token*.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+
+# Personal data and automation session artifacts
+logs/
+*.log
+sessions/
+history/
+memory/
+recordings/
+screenshots/
+captures/
+*.sqlite*
+*.db
+preferences.json
+history.json
+memory.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Windows and .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+Thumbs.db
+Desktop.ini
+
+# Local archives and backups
+*.zip
+*.7z
+*.rar
+*.bak
+backups/
