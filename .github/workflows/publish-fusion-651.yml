@@ -1,0 +1,35 @@
+name: Publish tested Fusion 6.5.1 preview
+on:
+  push:
+    branches: [publish-fusion-651]
+    paths: ['.github/workflows/publish-fusion-651.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify tested ZIP and publish preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17556411069/zip" > tested.zip
+          echo "5e91ebea4fcf299c7fa7500e9a30d9cf2d324c2c0d4407b815a87340af43a3b6  tested.zip" | sha256sum -c -
+          unzip -p tested.zip JARVIS-Setup.exe > JARVIS-Setup.exe
+          test -s JARVIS-Setup.exe
+          sha256sum JARVIS-Setup.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cat > notes.md <<'END'
+          JARVIS Fusion combines voice commands, music controls and Windows desktop automation.
+
+          **Windows x64** — Download JARVIS-Setup.exe below. Keep backend preparation selected, then launch JARVIS Fusion from Start. Internet access is required for Python dependencies. Speech models are optional and may be large.
+
+          This preview is unsigned. Provider keys are saved locally in a plaintext .env file. Keep it private. Review your provider's data settings and test desktop commands in a blank document first. Uninstalling leaves local settings and the generated Python environment in place.
+
+          OpenSky is unavailable. Web controls are simplified. The optional Hey Jarvis wake-word model is for non-commercial use under CC BY-NC-SA 4.0. Mark II attribution is included in backend/LICENSE.
+          END
+          gh release create v6.5.1-preview.1 --target 3f46ef8b55ccae22c5c7fcc8f96d2ac505cf0964 --title "JARVIS Fusion 6.5.1 · Windows Preview" --prerelease --notes-file notes.md JARVIS-Setup.exe SHA256SUMS.txt
+          gh release view v6.5.1-preview.1 --json url,assets,isDraft,isPrerelease
