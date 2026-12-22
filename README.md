@@ -2,7 +2,9 @@
 
 Windows desktop assistant with a C# / WPF interface and a Python backend for voice input, music controls and desktop automation.
 
-**Source review only.** This snapshot has no installer. It has not been built or run on a clean machine.
+**Private Windows preview** · Get the [Windows review build](https://github.com/anantrajsingh764-hue/JARVIS-Desktop/actions/workflows/windows-review.yml) artifact from a successful run, extract the ZIP and launch JARVIS-Setup.exe. This is an unsigned online installer. Leave backend preparation selected, then open JARVIS Fusion from Start. If dependency setup stops, run Prepare backend from Start and review its output.
+
+The installer puts the app under your local Programs directory. Generated environments, settings and credentials remain after uninstall. The optional speech models can be large. The Opensky integration is disabled because the original worker was missing. The three web views are simplified replacements.
 
 ## How the parts fit together
 
@@ -24,9 +26,9 @@ This is a development setup for Mark II. The Fusion desktop executable still nee
 
 The installer checks dependency consistency and launcher imports. It does not verify provider access or full desktop operation. The original `main.py` has different defaults from the console shortcut.
 
-## Before packaging Fusion
+## Build and test
 
-Recover the Windows build commands, embedded resource names, test suite and missing `backend/jarvis/web` assets for the HUD and phone remote. Verify the launcher against the backend folder and compare the reconstructed files with the originals. Test installation and removal on a clean Windows account.
+Run **Build Windows.cmd** from a checkout on Windows x64 with .NET Framework 4.8 developer tools, Windows SDK, Windows Runtime interop and Inno Setup 6. The output is `out/JARVIS-Setup.exe`. Windows CI checks Python syntax, compiles the desktop client and tests a silent installation, mock provider setup and removal. These checks skip network dependency setup, microphone input, desktop automation and live provider calls. Test those separately before release.
 
 ## Attribution
 
@@ -41,4 +43,4 @@ The supplied Mark II code carries the [MIT notice from archibuildstudio](backend
 
 ## Snapshot provenance
 
-The 146 source files were reconstructed from a PowerShell text export. Paths use forward slashes and line endings use LF. Windows-1252 decoding artifacts were reversed in 51 files. The snapshot is not a byte-for-byte archive.
+The 147 original source entries were reconstructed from a PowerShell text export. Paths use forward slashes and line endings use LF. Windows-1252 decoding artifacts were reversed in 51 files. The snapshot is not a byte-for-byte archive.

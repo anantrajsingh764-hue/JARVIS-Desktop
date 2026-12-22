@@ -24,8 +24,11 @@ jobs:
         run: |
           if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
           ./packaging/build.ps1
+      - name: Test installation and removal
+        shell: powershell
+        run: ./packaging/smoke.ps1
       - uses: actions/upload-artifact@v4
-        if: hashFiles('out/JARVIS-Setup.exe') != ''
+        if: success()
         with:
           name: JARVIS-Windows-Review
           path: out/JARVIS-Setup.exe
