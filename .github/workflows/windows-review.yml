@@ -1,5 +1,6 @@
 name: Windows review build
 on:
+  workflow_dispatch:
   push:
     branches: ['review/fusion-6.5.1']
 permissions:
@@ -18,9 +19,11 @@ jobs:
       - name: Check Python
         run: python -m compileall -q backend engine63 bridge.py
       - name: Build Windows package
-        if: hashFiles('packaging/build.ps1') != ''
+        if: always()
         shell: powershell
-        run: ./packaging/build.ps1
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          ./packaging/build.ps1
       - uses: actions/upload-artifact@v4
         if: hashFiles('out/JARVIS-Setup.exe') != ''
         with:

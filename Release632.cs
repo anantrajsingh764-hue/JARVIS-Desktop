@@ -24,7 +24,7 @@ partial class JarvisOrb {
  static bool Installed632(string folder){
   foreach(string part in new[]{@"backend\jarvis\app.py",@"backend\jarvis\monitor.py",@"backend\jarvis\voice\tts.py",
     @"engine63\brain\brain.py",@"engine63\brain\llm.py",@"engine63\brain\scheduler62.py",@"engine63\fusion\orchestrator.py",
-    @"engine63\fusion\verification.py",@"engine63\fusion\calculator.py",@"engine63\fusion\opensky_worker.js",
+    @"engine63\fusion\verification.py",@"engine63\fusion\calculator.py",
     @"engine63\cortex\runtime_core.py",@"engine63\tools\system.py"})
    if(!File.Exists(Path.Combine(folder,part)))return false;
   return File.Exists(python632)&&File.Exists(Path.Combine(profile632,"main.py"));

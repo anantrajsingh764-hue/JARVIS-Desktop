@@ -1,0 +1,1 @@
+Private test build for 64-bit Windows. Internet access is required for backend setup. You can decline the Python installation, speech model downloads and provider setup. Provider keys are stored in a local plaintext .env. Uninstalling leaves user data and the generated Python environment in place. Do not test against personal accounts. Opensky is unavailable in this build.

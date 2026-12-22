@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>JARVIS · orb</title>
+<style>body{background:#09131d;color:#e1effb;font:16px system-ui;margin:8vh auto;width:min(92%,38rem)}small{color:#65e6de;letter-spacing:.18em}form{display:flex;gap:.5rem}input,button{font:inherit;padding:.8rem;border:0;border-radius:10px}input{flex:1;min-width:0;background:#182735;color:white}button{background:#65e6de}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style>
+<small>FUSION / ORB</small><h1>JARVIS</h1><p id="status">Connecting…</p>
+<form><input required maxlength="2000" autocomplete="off" placeholder="Type a command" aria-label="Command"><button disabled>Send</button></form><pre aria-live="polite"></pre>
+<script>
+const token=new URLSearchParams(location.hash.slice(1)).get('token'),label=document.querySelector('#status'),button=document.querySelector('button'),input=document.querySelector('input'),result=document.querySelector('pre');
+history.replaceState(null,'',location.pathname);
+async function request(path,data){
+ if(!token) throw Error('Open a fresh pairing link.');
+ const r=await fetch('/api/'+path,{method:data?'POST':'GET',cache:'no-store',redirect:'error',headers:{'x-jarvis-token':token,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+ if(!r.ok)throw Error('Connection failed. Check pairing.');
+ return r.json();
+}
+request('state').then(s=>{label.textContent=s.state||'Connected';button.disabled=false}).catch(e=>label.textContent=e.message);
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();if(button.disabled||!input.value.trim())return;
+ button.disabled=true;result.textContent='Working…';
+ try{let r=await request('command',{text:input.value,source:'hud',speak:false});result.textContent=r.reply||'Command received';input.value=''}
+ catch(e){result.textContent=e.message}finally{button.disabled=false}
+};
+</script></html>
