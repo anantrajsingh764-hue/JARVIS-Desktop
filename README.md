@@ -1,28 +1,31 @@
-# JARVIS Desktop
+# JARVIS Desktop · Fusion 6.5.1
 
-JARVIS is a Windows assistant for controlling apps, navigating the desktop and managing music with voice commands.
+Windows desktop assistant with a C# / WPF interface and a Python backend for voice input, music controls and desktop automation.
 
-**Version 6.5 · Release preparation**  
-This repository contains project documentation and Git exclusions. The application source and installer are pending review.
+**Source review only.** This snapshot has no installer. It has not been built or run on a clean machine.
 
-## Example commands
+## How the parts fit together
 
-- “Open Paint and draw a blue rectangle.”
-- “Open Apple Music and shuffle my playlist.”
-- “Move the active window to the left.”
+| Location | Role |
+| --- | --- |
+| `Main.cs` and the XAML files | Windows launcher, interface and resource loading |
+| `bridge.py` | Connects the desktop process to Python and loads packaged modules |
+| `backend/jarvis/` | Configuration, audio, app control and remote pairing |
+| `engine63/` | Fusion modules for planning, verification, device controls and study tools |
 
-These examples describe intended workflows. They still need testing on a clean Windows installation.
+## What is missing
 
-## Privacy and control
+The launcher checks for a separate Mark II directory containing `main.py`, `jarvis/app.py` and `.venv/Scripts/python.exe`. The export includes the packaged backend but lacks the Mark II entry point. Recreate the virtual environment locally from reviewed dependencies.
 
-Desktop automation can interact with whatever is visible in the active window. Close sensitive windows before testing. Use a blank document for mouse and keyboard tests, and verify the destination before sending a message.
+Before building, recover the original build commands and embedded resource names, dependency manifest, required assets and test suite. Confirm whether empty package initializers were omitted by the text export. Compare with the original source before tagging a release.
 
-Keep API keys, personal settings, recordings and session history on your own computer. Review what each AI provider receives before enabling voice or screen access.
+## Privacy and device access
 
-## Before releasing 6.5
+- Keep provider keys in the local profile. The backend resolves `.env` and `settings.toml` relative to `FUSION632_PROFILE` or its default root. Never commit real credentials or pairing data.
+- The YPT tablet check now reads `JARVIS_YPT_DEVICE_SHA256` from the local environment. An absent or malformed value fails the device match. The original device fingerprint is excluded.
+- Review microphone, screen capture and provider settings before use. Keep remote access off until pairing, authentication and network exposure have been tested.
+- Test cancellation, wrong-window protection and message confirmation with synthetic data before using personal accounts.
 
-- [ ] Review the source and third-party licenses. Scan staged files for secrets and personal data.
-- [ ] Provide a configuration template and first-run setup for each user's own keys.
-- [ ] Test cancellation, foreground window checks and confirmation before sending messages.
-- [ ] Verify installation, startup and removal on a clean Windows account.
-- [ ] Add setup instructions, screenshots and a short demo using sample data.
+## Snapshot provenance
+
+The 146 source files were reconstructed from a PowerShell text export. Paths use forward slashes and line endings use LF. Windows-1252 decoding artifacts were reversed in 51 files. The snapshot is not a byte-for-byte archive.

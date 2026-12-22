@@ -1,0 +1,472 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Name="StarkRoot"
+      Background="#03060C"
+      TextElement.Foreground="#D9F6FF"
+      TextElement.FontFamily="Segoe UI"
+      TextOptions.TextFormattingMode="Ideal"
+      UseLayoutRounding="True"
+      SnapsToDevicePixels="True">
+  <Grid.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#AEE8FF"/>
+      <Setter Property="FontFamily" Value="Consolas"/>
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Padding" Value="10,5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="#26082238"/>
+      <Setter Property="BorderBrush" Value="#5500D4FF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="chrome" CornerRadius="3" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="chrome" Property="Background" Value="#4800B8E6"/>
+                <Setter TargetName="chrome" Property="BorderBrush" Value="#CC52F4FF"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="chrome" Property="Opacity" Value="0.72"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.35"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HudIconBtn" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="2,0"/>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="6"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Width="6" Background="Transparent">
+              <Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+                <Track.DecreaseRepeatButton><RepeatButton Opacity="0" Focusable="False" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb MinHeight="24" Cursor="Hand">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border CornerRadius="2" Width="4" Background="#6600C8FF"/>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton><RepeatButton Opacity="0" Focusable="False" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Grid.Resources>
+
+  <!-- Deep Space Holographic Radial Backdrop -->
+  <Grid Name="StarkBackdrop" IsHitTestVisible="False">
+    <Grid.Background>
+      <RadialGradientBrush Center="0.5,0.48" GradientOrigin="0.5,0.48" RadiusX="0.65" RadiusY="0.72">
+        <GradientStop Offset="0.0" Color="#0C263E"/>
+        <GradientStop Offset="0.38" Color="#061425"/>
+        <GradientStop Offset="0.76" Color="#030812"/>
+        <GradientStop Offset="1.0" Color="#020408"/>
+      </RadialGradientBrush>
+    </Grid.Background>
+    <Canvas Name="StarkBgCanvas" IsHitTestVisible="False"/>
+  </Grid>
+
+  <!-- Scaled HUD Content Root (DPI & UI Scale responsive) -->
+  <Grid Name="StarkHudContent" Margin="20,14,20,14" RenderTransformOrigin="0.5,0.5">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="64"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="96"/>
+    </Grid.RowDefinitions>
+
+    <!-- ===================== TOP BAR: SYSTEM HEADER ===================== -->
+    <Border Grid.Row="0" Name="TopHudBar" Background="#7A061220" BorderBrush="#4400C8FF" BorderThickness="0,1,0,1" Padding="14,6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Stark OS System Identification & Online Status -->
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <Grid Width="34" Height="34" Margin="0,0,12,0">
+            <Path Data="M17,1 L32,9.5 V24.5 L17,33 2,24.5 V9.5 Z" Stroke="#6CF5FF" StrokeThickness="1.3" Fill="#0A1F36"/>
+            <Path Data="M17,6 L27,11.5 V22.5 L17,28 7,22.5 V11.5 Z" Stroke="#3898C8" StrokeThickness="0.9"/>
+            <Ellipse Width="7" Height="7" Fill="#84FFFF" Name="HudCoreIconDot"/>
+          </Grid>
+          <StackPanel VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="J.A.R.V.I.S." FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#EAFBFF"/>
+              <TextBlock Text="  //  STARK INTERFACE OS v5.2.5" FontFamily="Consolas" FontSize="11.5" Foreground="#5CE0FF" VerticalAlignment="Center"/>
+              <Border Name="HudSessionPill" Background="#2800B8E6" BorderBrush="#6600E6FF" BorderThickness="1" CornerRadius="3" Padding="6,1" Margin="10,0,0,0" VerticalAlignment="Center">
+                <TextBlock Name="HudSessionText" Text="STANDBY" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold" Foreground="#98F0FF"/>
+              </Border>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+              <Ellipse Name="SysOnlineDot" Width="7" Height="7" Fill="#3FF5B8" VerticalAlignment="Center"/>
+              <TextBlock Name="SysOnlineText" Text="SYSTEM ONLINE" FontFamily="Consolas" FontSize="10.5" Foreground="#98EEDD" Margin="6,0,14,0"/>
+              <TextBlock Name="HudDateText" Text="---" FontFamily="Consolas" FontSize="10.5" Foreground="#7AB2CC"/>
+              <TextBlock Text="  |  UPTIME " FontFamily="Consolas" FontSize="10.5" Foreground="#4A7A96"/>
+              <TextBlock Name="HudUptimeText" Text="00:00:00" FontFamily="Consolas" FontSize="10.5" Foreground="#89D6F0"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Center: Clock, AI Provider, Model & Latency -->
+        <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="14,0,14,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Border Background="#38081B30" BorderBrush="#4000D4FF" BorderThickness="1" CornerRadius="3" Padding="10,4" Margin="0,0,10,0">
+            <TextBlock Name="HudClockText" Text="00:00:00" FontFamily="Consolas" FontSize="19" FontWeight="Bold" Foreground="#D4FAFF"/>
+          </Border>
+          <Border Background="#38081B30" BorderBrush="#4000D4FF" BorderThickness="1" CornerRadius="3" Padding="11,4">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="AI ENGINE // MODEL" FontFamily="Consolas" FontSize="9" Foreground="#5AA0BF"/>
+                <StackPanel Orientation="Horizontal">
+                  <Ellipse Name="AiConnDot" Width="6" Height="6" Fill="#4AEBC1" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                  <TextBlock Name="HudProviderModelText" Text="CONNECTING..." FontFamily="Consolas" FontSize="11.5" FontWeight="SemiBold" Foreground="#B8F6FF"/>
+                </StackPanel>
+              </StackPanel>
+              <Border Width="1" Height="22" Background="#3300C8FF" Margin="0,0,12,0"/>
+              <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="NET LINK" FontFamily="Consolas" FontSize="9" Foreground="#5AA0BF"/>
+                <TextBlock Name="HudNetStatusText" Text="ONLINE" FontFamily="Consolas" FontSize="11.5" Foreground="#6AF4C8"/>
+              </StackPanel>
+              <Border Width="1" Height="22" Background="#3300C8FF" Margin="0,0,12,0"/>
+              <StackPanel>
+                <TextBlock Text="LATENCY" FontFamily="Consolas" FontSize="9" Foreground="#5AA0BF"/>
+                <TextBlock Name="HudLatencyText" Text="-- ms" FontFamily="Consolas" FontSize="11.5" Foreground="#FFD873"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        </Viewbox>
+
+        <!-- Right: Display Mode Pills & Controls -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Name="BtnHudHub" Content="HUB" ToolTip="Command Hub: API Usage, JEE Study, Routines, Memory &amp; Diagnostics" Margin="0,0,5,0" Padding="8,5"/>
+          <Button Name="BtnModeOrb" Content="ORB" ToolTip="Switch to compact Floating Orb (F11)" Margin="0,0,5,0" Padding="8,5"/>
+          <Button Name="BtnModeTray" Content="TRAY" ToolTip="Run in Background System Tray mode" Margin="0,0,8,0" Padding="8,5"/>
+          <Button Name="BtnHudAlarms" Style="{StaticResource HudIconBtn}" Content="&#xE916;" ToolTip="Alarms &amp; Timers"/>
+          <Button Name="BtnHudMobile" Style="{StaticResource HudIconBtn}" Content="&#xE8EA;" ToolTip="Mobile &amp; Tablet Link"/>
+          <Button Name="BtnHudSettings" Style="{StaticResource HudIconBtn}" Content="&#xE713;" ToolTip="Stark System Settings (Ctrl+,)"/>
+          <Border Width="1" Height="18" Background="#3300C8FF" Margin="6,0"/>
+          <Button Name="BtnHudMin" Style="{StaticResource HudIconBtn}" Content="&#xE921;" ToolTip="Minimize"/>
+          <Button Name="BtnHudClose" Style="{StaticResource HudIconBtn}" Content="&#xE8BB;" ToolTip="Hide to Tray / Exit"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ===================== MIDDLE STAGE: LEFT / CORE / RIGHT ===================== -->
+    <Grid Grid.Row="1" Margin="0,12,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.08*"/>
+        <ColumnDefinition Width="1.52*"/>
+        <ColumnDefinition Width="1.08*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- LEFT COLUMN: COMMUNICATIONS / LIVE TRANSCRIPT -->
+      <Border Grid.Column="0" Name="LeftCommsPanel" Background="#6E05101D" BorderBrush="#4800C8FF" BorderThickness="1" Margin="0,0,12,0">
+        <Grid>
+          <!-- Corner Reticles -->
+          <Path Data="M0,12 V0 H12" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-1"/>
+          <Path Data="M0,0 H12 V12" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-1"/>
+          <Path Data="M0,0 V12 H12" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-1"/>
+          <Path Data="M0,12 H12 V0" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="-1"/>
+
+          <DockPanel Margin="14,12,14,12">
+            <!-- Header -->
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Name="BtnHudClearChat" Content="CLEAR" FontSize="10" Padding="8,3" ToolTip="Start a fresh conversation"/>
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Text="COMM CHANNEL // TRANSCRIPT" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Foreground="#5CE4FF"/>
+                <TextBlock Name="HudVoiceSubText" Text="VOICE LINK: INITIALIZING" FontFamily="Consolas" FontSize="10" Foreground="#73A8C4" Margin="0,2,0,0"/>
+              </StackPanel>
+            </DockPanel>
+
+            <!-- Live Partial Speech Preview (shown during listening) -->
+            <Border DockPanel.Dock="Bottom" Name="HudSttBox" Background="#3200B8E6" BorderBrush="#6600EAFF" BorderThickness="1" Padding="9,6" Margin="0,8,0,0" Visibility="Collapsed">
+              <StackPanel>
+                <TextBlock Text="LIVE VOICE CAPTURE" FontFamily="Consolas" FontSize="9" Foreground="#66F4FF"/>
+                <TextBlock Name="HudSttText" Text="Listening..." FontFamily="Segoe UI" FontSize="12.5" Foreground="#EEFDFF" TextWrapping="Wrap" Margin="0,2,0,0"/>
+              </StackPanel>
+            </Border>
+
+            <!-- Conversation Feed -->
+            <Border BorderBrush="#2800B8E6" BorderThickness="0,1,0,1" Padding="0,6">
+              <ScrollViewer Name="StarkChatScroll" VerticalScrollBarVisibility="Auto">
+                <StackPanel Name="StarkChatList" Margin="0,2,4,2"/>
+              </ScrollViewer>
+            </Border>
+          </DockPanel>
+        </Grid>
+      </Border>
+
+      <!-- CENTER COLUMN: HOLOGRAPHIC AI CORE -->
+      <Grid Grid.Column="1" Margin="4,0,4,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Viewbox Grid.Row="0" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="6,0,6,0">
+          <Grid Name="StarkCoreHost" Width="620" Height="620" Cursor="Hand" Background="Transparent" ToolTip="Click Core to Talk or Stop">
+            <!-- Rendered layers & 60 FPS visual host inserted dynamically by StarkCore.cs -->
+            <Canvas Name="StarkCoreCanvas" Width="620" Height="620" IsHitTestVisible="False"/>
+          </Grid>
+        </Viewbox>
+
+        <!-- Core State Readout Plaque -->
+        <Border Grid.Row="1" Name="CoreStateBanner" HorizontalAlignment="Center" Margin="0,4,0,0"
+                Background="#70061424" BorderBrush="#5500D8FF" BorderThickness="1" Padding="18,6" MinWidth="360">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Name="HudCoreStateTitle" Text="STARK CORE // STANDBY" FontFamily="Consolas" FontSize="13.5" FontWeight="Bold"
+                       Foreground="#8EF8FF" HorizontalAlignment="Center"/>
+            <TextBlock Name="HudCoreStateDetail" Text="Awaiting voice wake word or command input" FontFamily="Consolas" FontSize="10.5"
+                       Foreground="#86BCD4" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="540" Margin="0,2,0,0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- RIGHT COLUMN: SYSTEM INTELLIGENCE, TELEMETRY & MEDIA -->
+      <Grid Grid.Column="2" Margin="12,0,0,0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="1.12*"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Module 1: System Intelligence / Execution -->
+        <Border Grid.Row="0" Name="RightIntelPanel" Background="#6E05101D" BorderBrush="#4800C8FF" BorderThickness="1" Margin="0,0,0,10">
+          <Grid>
+            <Path Data="M0,12 V0 H12" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-1"/>
+            <Path Data="M0,0 H12 V12" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-1"/>
+            <Path Data="M0,0 V12 H12" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-1"/>
+            <Path Data="M0,12 H12 V0" Stroke="#7BF8FF" StrokeThickness="1.8" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="-1"/>
+
+            <DockPanel Margin="14,10,14,10">
+              <StackPanel DockPanel.Dock="Top">
+                <DockPanel>
+                  <TextBlock Name="HudExecStatusBadge" DockPanel.Dock="Right" Text="IDLE" FontFamily="Consolas" FontSize="10.5" FontWeight="Bold" Foreground="#56F2C2"/>
+                  <TextBlock Text="SYSTEM INTELLIGENCE // EXEC" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Foreground="#5CE4FF"/>
+                </DockPanel>
+                <Grid Margin="0,7,0,0">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="TASK" FontFamily="Consolas" FontSize="10" Foreground="#5C94B0"/>
+                  <TextBlock Grid.Row="0" Grid.Column="1" Name="HudTaskText" Text="Standby — awaiting directive" FontFamily="Consolas" FontSize="10.5" Foreground="#E2FAFF" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="TARGET APP" FontFamily="Consolas" FontSize="10" Foreground="#5C94B0" Margin="0,3,0,0"/>
+                  <TextBlock Grid.Row="1" Grid.Column="1" Name="HudActiveAppText" Text="None" FontFamily="Consolas" FontSize="10.5" Foreground="#8FE6FF" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                  <TextBlock Grid.Row="2" Grid.Column="0" Text="TOOL ACTIVE" FontFamily="Consolas" FontSize="10" Foreground="#5C94B0" Margin="0,3,0,0"/>
+                  <TextBlock Grid.Row="2" Grid.Column="1" Name="HudActiveToolText" Text="--" FontFamily="Consolas" FontSize="10.5" Foreground="#FFD873" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                </Grid>
+                <ProgressBar Name="HudExecProgress" Height="3" Margin="0,7,0,6" Minimum="0" Maximum="100" Value="0"
+                             Background="#1B3048" Foreground="#32EEFF" BorderThickness="0"/>
+              </StackPanel>
+
+              <!-- Error / Recovery Banner -->
+              <Border DockPanel.Dock="Bottom" Name="HudErrorBox" Background="#36FF5B3B" BorderBrush="#99FF8C52" BorderThickness="1" Padding="8,5" Margin="0,6,0,0" Visibility="Collapsed">
+                <TextBlock Name="HudErrorText" Text="" FontFamily="Consolas" FontSize="10.5" Foreground="#FFD4C2" TextWrapping="Wrap"/>
+              </Border>
+
+              <!-- Recent Completed Actions -->
+              <StackPanel>
+                <TextBlock Text="RECENT ACTION TRACE" FontFamily="Consolas" FontSize="9.5" Foreground="#5C94B0" Margin="0,2,0,4"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                  <StackPanel Name="HudActionFeed"/>
+                </ScrollViewer>
+              </StackPanel>
+            </DockPanel>
+          </Grid>
+        </Border>
+
+        <!-- Module 2: Peripheral System Telemetry -->
+        <Border Grid.Row="1" Name="RightTelemPanel" Background="#6E05101D" BorderBrush="#4800C8FF" BorderThickness="1" Padding="14,10" Margin="0,0,0,10">
+          <StackPanel>
+            <TextBlock Text="HARDWARE TELEMETRY" FontFamily="Consolas" FontSize="11.5" FontWeight="Bold" Foreground="#5CE4FF" Margin="0,0,0,6"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="86"/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="18"/><RowDefinition Height="18"/><RowDefinition Height="18"/><RowDefinition Height="18"/><RowDefinition Height="18"/></Grid.RowDefinitions>
+
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="CPU" FontFamily="Consolas" FontSize="10.5" Foreground="#74AEC8"/>
+              <ProgressBar Grid.Row="0" Grid.Column="1" Name="TelCpuBar" Height="6" Minimum="0" Maximum="100" Background="#16293E" Foreground="#32EBFF" BorderThickness="0" Margin="4,0"/>
+              <TextBlock Grid.Row="0" Grid.Column="2" Name="TelCpuText" Text="-- %" FontFamily="Consolas" FontSize="10.5" HorizontalAlignment="Right" Foreground="#D4FAFF"/>
+
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="RAM" FontFamily="Consolas" FontSize="10.5" Foreground="#74AEC8"/>
+              <ProgressBar Grid.Row="1" Grid.Column="1" Name="TelRamBar" Height="6" Minimum="0" Maximum="100" Background="#16293E" Foreground="#56F2C2" BorderThickness="0" Margin="4,0"/>
+              <TextBlock Grid.Row="1" Grid.Column="2" Name="TelRamText" Text="-- %" FontFamily="Consolas" FontSize="10.5" HorizontalAlignment="Right" Foreground="#D4FAFF"/>
+
+              <TextBlock Grid.Row="2" Grid.Column="0" Text="GPU" FontFamily="Consolas" FontSize="10.5" Foreground="#74AEC8"/>
+              <ProgressBar Grid.Row="2" Grid.Column="1" Name="TelGpuBar" Height="6" Minimum="0" Maximum="100" Background="#16293E" Foreground="#6CC6FF" BorderThickness="0" Margin="4,0"/>
+              <TextBlock Grid.Row="2" Grid.Column="2" Name="TelGpuText" Text="N/A" FontFamily="Consolas" FontSize="10.5" HorizontalAlignment="Right" Foreground="#98C4DA"/>
+
+              <TextBlock Grid.Row="3" Grid.Column="0" Text="NET" FontFamily="Consolas" FontSize="10.5" Foreground="#74AEC8"/>
+              <ProgressBar Grid.Row="3" Grid.Column="1" Name="TelNetBar" Height="6" Minimum="0" Maximum="100" Background="#16293E" Foreground="#FFD873" BorderThickness="0" Margin="4,0"/>
+              <TextBlock Grid.Row="3" Grid.Column="2" Name="TelNetText" Text="-- KB/s" FontFamily="Consolas" FontSize="10.5" HorizontalAlignment="Right" Foreground="#D4FAFF"/>
+
+              <TextBlock Grid.Row="4" Grid.Column="0" Text="PWR" FontFamily="Consolas" FontSize="10.5" Foreground="#74AEC8"/>
+              <ProgressBar Grid.Row="4" Grid.Column="1" Name="TelBatBar" Height="6" Minimum="0" Maximum="100" Background="#16293E" Foreground="#5BF2B2" BorderThickness="0" Margin="4,0"/>
+              <TextBlock Grid.Row="4" Grid.Column="2" Name="TelBatText" Text="AC / --%" FontFamily="Consolas" FontSize="10.5" HorizontalAlignment="Right" Foreground="#D4FAFF"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Module 3: Futuristic Media Console -->
+        <Border Grid.Row="2" Name="RightMediaPanel" Background="#6E05101D" BorderBrush="#4800C8FF" BorderThickness="1" Padding="14,10">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,6">
+              <TextBlock Name="HudMediaAppText" DockPanel.Dock="Right" Text="APPLE MUSIC" FontFamily="Consolas" FontSize="10" Foreground="#74CCEA"/>
+              <TextBlock Text="AUDIO // MEDIA CORE" FontFamily="Consolas" FontSize="11.5" FontWeight="Bold" Foreground="#5CE4FF"/>
+            </DockPanel>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Width="52" Height="52" Background="#180D2238" BorderBrush="#5500D4FF" BorderThickness="1" CornerRadius="3" HorizontalAlignment="Left">
+                <Grid>
+                  <Ellipse Width="34" Height="34" Stroke="#3800C8FF" StrokeThickness="1.2"/>
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8D6;" FontSize="20" Foreground="#5CE4FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <Image Name="HudAlbumArt" Stretch="UniformToFill" Visibility="Collapsed"/>
+                </Grid>
+              </Border>
+              <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                <TextBlock Name="HudMediaTitle" Text="No active track" FontFamily="Segoe UI" FontSize="13.5" FontWeight="SemiBold" Foreground="#ECFCFF" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Name="HudMediaArtist" Text="Start Apple Music or ask Jarvis to play a song" FontFamily="Segoe UI" FontSize="11" Foreground="#7CB0CC" TextTrimming="CharacterEllipsis" Margin="0,1,0,4"/>
+                <DockPanel>
+                  <TextBlock Name="HudMediaDur" DockPanel.Dock="Right" Text="0:00" FontFamily="Consolas" FontSize="9.5" Foreground="#73A8C4"/>
+                  <TextBlock Name="HudMediaPos" DockPanel.Dock="Left" Text="0:00" FontFamily="Consolas" FontSize="9.5" Foreground="#73A8C4"/>
+                  <ProgressBar Name="HudMediaProgress" Height="3" Margin="8,0" Minimum="0" Maximum="100" Value="0" Background="#16293E" Foreground="#44EEFF" BorderThickness="0"/>
+                </DockPanel>
+              </StackPanel>
+            </Grid>
+            <Grid Margin="0,8,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button Name="BtnHudPrev" Style="{StaticResource HudIconBtn}" Content="&#xE892;" ToolTip="Previous track"/>
+                <Button Name="BtnHudPlayPause" Style="{StaticResource HudIconBtn}" Content="&#xE768;" ToolTip="Play / Pause"/>
+                <Button Name="BtnHudNext" Style="{StaticResource HudIconBtn}" Content="&#xE893;" ToolTip="Next track"/>
+                <Button Name="BtnHudShuffle" Style="{StaticResource HudIconBtn}" Content="&#xE8B1;" ToolTip="Toggle Shuffle"/>
+                <Button Name="BtnHudOpenMusic" Style="{StaticResource HudIconBtn}" Content="&#xE8FD;" ToolTip="Open Apple Music library panel"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Name="BtnHudVolMute" Style="{StaticResource HudIconBtn}" Width="26" Height="26" FontSize="12" Content="&#xE767;" ToolTip="Mute / Unmute volume"/>
+                <Slider Name="HudVolSlider" Width="82" Minimum="0" Maximum="100" Value="50" VerticalAlignment="Center" Margin="4,0,4,0" ToolTip="Master Volume"/>
+                <TextBlock Name="HudVolText" Text="--%" FontFamily="Consolas" FontSize="10" Foreground="#98D8F0" Width="28" TextAlignment="Right"/>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ===================== BOTTOM BAR: AUDIO WAVEFORM & COMMAND ===================== -->
+    <Border Grid.Row="2" Name="BottomHudBar" Background="#7A061220" BorderBrush="#4400C8FF" BorderThickness="0,1,0,1" Padding="14,6">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="28"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Real-Time Audio Waveform + Shortcut Legend -->
+        <Grid Grid.Row="0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+            <Ellipse Name="HudMicDot" Width="7" Height="7" Fill="#4AEBC1"/>
+            <TextBlock Name="HudMicStateText" Text="MIC READY" FontFamily="Consolas" FontSize="10.5" Foreground="#9EF0DA" Margin="6,0,0,0"/>
+          </StackPanel>
+          <Canvas Grid.Column="1" Name="StarkWaveCanvas" Height="24" IsHitTestVisible="False" ClipToBounds="True"/>
+          <TextBlock Grid.Column="2" Text="F11 ORB/STARK · CTRL+, SETTINGS · CTRL+ALT+H HIDE · ESC STOP"
+                     FontFamily="Consolas" FontSize="9.5" Foreground="#568CA8" VerticalAlignment="Center" Margin="14,0,0,0"/>
+        </Grid>
+
+        <!-- Command Input Deck -->
+        <Grid Grid.Row="1" Margin="0,4,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+            <Button Name="BtnHudTalk" Content="PUSH TALK" Margin="0,0,6,0" ToolTip="Push to talk"/>
+            <Button Name="BtnHudMicMute" Content="MIC ON" Margin="0,0,6,0" ToolTip="Toggle microphone"/>
+            <Button Name="BtnHudSpeak" Content="VOICE OUT ON" ToolTip="Toggle spoken replies"/>
+          </StackPanel>
+
+          <Border Grid.Column="1" Background="#46030C18" BorderBrush="#6600D4FF" BorderThickness="1" CornerRadius="3" Padding="10,0">
+            <Grid>
+              <TextBlock Name="HudInputHint" Text="ENTER DIRECTIVE OR NATURAL LANGUAGE COMMAND FOR J.A.R.V.I.S...."
+                         FontFamily="Consolas" FontSize="12" Foreground="#497996" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <TextBox Name="HudInputBox" Background="Transparent" BorderThickness="0" Foreground="#F0FCFF"
+                       CaretBrush="#66F8FF" FontFamily="Segoe UI" FontSize="14" VerticalContentAlignment="Center"
+                       MaxLength="4000" FocusVisualStyle="{x:Null}"/>
+            </Grid>
+          </Border>
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+            <Button Name="BtnHudSend" Content="EXECUTE" FontWeight="Bold" Background="#4000B4DF" Foreground="#FFFFFF" Margin="0,0,6,0" ToolTip="Send command (Enter)"/>
+            <Button Name="BtnHudStop" Content="ABORT / STOP" BorderBrush="#99FF6B4A" Foreground="#FFB49E" Background="#36FF4D2E" ToolTip="Stop speech or active task (Esc)"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+
+  <!-- ===================== MODAL DRAWER SHADE (SETTINGS / GATEWAY / ALARMS / MOBILE) ===================== -->
+  <Grid Name="StarkModalShade" Background="#C802050B" Visibility="Collapsed">
+    <Border Name="StarkModalFrame" Width="740" MaxHeight="820" VerticalAlignment="Center" HorizontalAlignment="Center"
+            Background="#EE071322" BorderBrush="#8800DCFF" BorderThickness="1" Padding="24">
+      <Grid>
+        <Path Data="M0,16 V0 H16" Stroke="#9AFBFF" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-24,-24,0,0"/>
+        <Path Data="M0,0 H16 V16" Stroke="#9AFBFF" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-24,-24,0"/>
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+            <Button Name="BtnHudModalClose" DockPanel.Dock="Right" Content="CLOSE [ESC]" FontSize="11"/>
+            <TextBlock Name="HudModalTitle" Text="STARK SETTINGS" FontFamily="Consolas" FontSize="18" FontWeight="Bold" Foreground="#7CF6FF"/>
+          </DockPanel>
+          <StackPanel Name="HudModalActions" DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+          <ScrollViewer Name="HudModalScroll" VerticalScrollBarVisibility="Auto" MaxHeight="660">
+            <StackPanel Name="HudModalContents"/>
+          </ScrollViewer>
+        </DockPanel>
+      </Grid>
+    </Border>
+  </Grid>
+
+  <!-- ===================== CINEMATIC STARTUP OVERLAY (~2.8s, Click/Esc/Space Skips) ===================== -->
+  <Grid Name="StarkBootOverlay" Background="#F402050A" Visibility="Collapsed" Cursor="Hand">
+    <Canvas Name="StarkBootScanCanvas" IsHitTestVisible="False"/>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="560">
+      <TextBlock Name="BootTitleText" Text="STARK INDUSTRIES // MARK II" FontFamily="Consolas" FontSize="13" Foreground="#52D8FF" HorizontalAlignment="Center" Opacity="0"/>
+      <TextBlock Name="BootMainText" Text="J.A.R.V.I.S. INTERFACE v5.2.5" FontFamily="Consolas" FontSize="28" FontWeight="Bold" Foreground="#E4FCFF" HorizontalAlignment="Center" Margin="0,6,0,14" Opacity="0"/>
+      <ProgressBar Name="BootProgressBar" Height="4" Minimum="0" Maximum="100" Value="0" Background="#12243A" Foreground="#32EBFF" BorderThickness="0" Margin="0,0,0,14"/>
+      <TextBlock Name="BootLogText" Text="[BOOT] INITIALIZING HOLOGRAPHIC KERNEL..." FontFamily="Consolas" FontSize="11.5" Foreground="#88DDF4" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+      <TextBlock Text="CLICK OR PRESS SPACE / ESC TO SKIP SEQUENCE" FontFamily="Consolas" FontSize="9.5" Foreground="#447896" HorizontalAlignment="Center" Margin="0,18,0,0"/>
+    </StackPanel>
+  </Grid>
+</Grid>
+

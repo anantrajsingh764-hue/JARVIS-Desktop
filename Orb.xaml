@@ -1,0 +1,103 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="840" Height="682" TextElement.Foreground="#EFF6FF" TextElement.FontFamily="Segoe UI" TextOptions.TextFormattingMode="Ideal">
+<Grid.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Foreground" Value="#C1D6EA"/><Setter Property="FontSize" Value="14"/><Setter Property="Padding" Value="10,7"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="MinHeight" Value="34"/><Setter Property="MinWidth" Value="34"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="16" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}"><Border x:Name="hot" Background="Transparent" CornerRadius="12" Margin="-3"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" Margin="3"/></Border></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hot" Property="Background" Value="#246AD7FF"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".64"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".38"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="17"/><Setter Property="Margin" Value="2,0"/><Setter Property="Width" Value="38"/><Setter Property="Height" Value="38"/></Style>
+ <Style TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+<Style x:Key="quick" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+<Setter Property="Padding" Value="13,5"/><Setter Property="Margin" Value="5,0"/><Setter Property="FontSize" Value="13"/><Setter Property="Background" Value="#A30E1D30"/><Setter Property="BorderBrush" Value="#293D52"/><Setter Property="BorderThickness" Value="1"/>
+</Style>
+<Style TargetType="ScrollBar">
+<Setter Property="Width" Value="10"/><Setter Property="Background" Value="Transparent"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+<Grid Width="10" Background="Transparent"><Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+<Track.DecreaseRepeatButton><RepeatButton Opacity="0" Focusable="False" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb MinHeight="22" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="4" Width="6" Background="#45637E"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Opacity="0" Focusable="False" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+</Track></Grid>
+</ControlTemplate></Setter.Value></Setter></Style>
+</Grid.Resources>
+<Border BorderThickness="1" BorderBrush="#31495D" CornerRadius="22">
+ <Border.Background><RadialGradientBrush Center=".5,.36" GradientOrigin=".5,.36" RadiusY=".68" RadiusX=".63"><GradientStop Color="#123D60" Offset="0"/><GradientStop Color="#091F37" Offset=".37"/><GradientStop Color="#060F20" Offset=".66"/><GradientStop Color="#050B16" Offset="1"/></RadialGradientBrush></Border.Background>
+ <Grid>
+  <Grid Name="Dashboard">
+  <Image Name="Sky" IsHitTestVisible="False" Width="838" Height="378" VerticalAlignment="Top" Margin="0,47,0,0" Stretch="Fill" RenderTransformOrigin=".5,.5"/>
+  <Border Height="1" Margin="22,68,22,0" VerticalAlignment="Top"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#22394B64"/><GradientStop Offset=".5" Color="#65456279"/><GradientStop Offset="1" Color="#22394B64"/></LinearGradientBrush></Border.Background></Border>
+  <Grid Height="70" VerticalAlignment="Top" Margin="22,0,16,0">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+    <Grid Width="36" Height="38" Margin="0,0,13,0">
+     <Path Data="M18,2 L33,10.5 V27.5 L18,36 3,27.5 V10.5 Z" StrokeThickness="1.5" StrokeLineJoin="Round" Fill="#0E2139">
+     <Path.Stroke><LinearGradientBrush StartPoint="0,0" EndPoint=".7,1"><GradientStop Color="#73FFF9" Offset="0"/><GradientStop Color="#6085FF" Offset="1"/></LinearGradientBrush></Path.Stroke></Path>
+     <Path Data="M8,17 V21 M13,14 V24 M18,10 V28 M23,14 V24 M28,17 V21" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"><Path.Stroke><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#84FFFF"/><GradientStop Color="#7595FF" Offset="1"/></LinearGradientBrush></Path.Stroke></Path>
+    </Grid>
+    <TextBlock FontSize="18" FontWeight="SemiBold" Text="J A R V I S"/>
+    <Border Background="#1121E8CF" BorderBrush="#2D58DEBE" BorderThickness="1" Padding="10,4" Margin="15,0,0,0" VerticalAlignment="Center" CornerRadius="15"><StackPanel Orientation="Horizontal"><Ellipse Name="Dot" Fill="#7DCEFF" Width="6.5" Height="6.5"/><TextBlock Name="Status" Margin="7,0,0,0" FontSize="12" Foreground="#C1EBEC" Text="Starting"/></StackPanel></Border>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Name="Galaxy" Style="{StaticResource icon}" ToolTip="Galaxy Tab S10 Lite" Padding="6"><Path Data="M4,1 H16 Q18,1 18,3 V17 Q18,19 16,19 H4 Q2,19 2,17 V3 Q2,1 4,1 M8.5,16 H11.5" Stroke="#BAD4EE" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Button>
+    <Button Name="Alarms" Style="{StaticResource icon}" ToolTip="Alarms and timers" Padding="6"><Path Data="M10,3 A8,8 0 1 1 9.99,3 M10,6 V11 L13.5,13 M1,4 L4,1 M16,1 L19,4" Stroke="#BAD4EE" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Button>
+    <Border Width="1" Height="18" Background="#273047" Margin="9,0"/>
+    <Button Name="History" Style="{StaticResource icon}" Content="&#xE81C;" ToolTip="Conversation"/>
+    <Button Name="Float" Style="{StaticResource icon}" Content="&#xEE49;" ToolTip="Floating orb"/>
+    <Button Name="Tray" Visibility="Collapsed" Style="{StaticResource icon}" Content="&#xE73F;" ToolTip="Hide in system tray"/>
+    <Button Name="Settings" Style="{StaticResource icon}" Content="&#xE713;" ToolTip="Settings"/>
+    <Border Width="1" Height="18" Background="#273047" Margin="10,0"/>
+    <Button Name="Minimize" Style="{StaticResource icon}" Content="&#xE921;" FontSize="13" ToolTip="Minimize"/>
+    <Button Name="Close" Style="{StaticResource icon}" Content="&#xE8BB;" FontSize="13" ToolTip="Hide in system tray"/>
+   </StackPanel>
+  </Grid>
+  <Grid Name="Orbit" Height="366" Width="366" Margin="0,48,0,0" RenderTransformOrigin=".5,.5" VerticalAlignment="Top" Background="Transparent" Cursor="Hand" ToolTip="Click to talk">
+   <Grid.RenderTransform><ScaleTransform ScaleX=".94" ScaleY=".94"/></Grid.RenderTransform><Canvas Name="Ticks" Width="366" Height="366" IsHitTestVisible="False"/>
+   <Grid Name="Art" Width="352" Height="352" RenderTransformOrigin=".5,.5"/>
+  </Grid>
+  <StackPanel VerticalAlignment="Top" Margin="0,394,0,0" HorizontalAlignment="Center">
+   <TextBlock Name="Heading" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" Text="Starting Jarvis…"/>
+   <TextBlock Name="Hint" FontSize="15" Foreground="#ABBFD5" Text="Connecting to Mark II" Margin="0,4,0,0" HorizontalAlignment="Center" TextAlignment="Center" Width="720" TextWrapping="Wrap" MaxHeight="41" TextTrimming="CharacterEllipsis"/>
+  </StackPanel>
+  <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Height="35" VerticalAlignment="Top" Margin="0,488,0,0"><Button Name="Dhh" Style="{StaticResource quick}" ToolTip="Shuffle my DHH playlist in Apple Music"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8B1;" FontSize="14.5" Foreground="#A2B8FF" Margin="0,0,8,0"/><TextBlock Text="Shuffle DHH"/></StackPanel></Button><Button Name="FocusTimer" Style="{StaticResource quick}" ToolTip="Start a 25-minute laptop timer"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE916;" FontSize="14.5" Foreground="#76E8DA" Margin="0,0,8,0"/><TextBlock Name="TimerText" Text="Focus 25 min"/></StackPanel></Button><Button Name="NewChat" Style="{StaticResource quick}" ToolTip="Start a fresh conversation"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="14.5" Foreground="#96CDFF" Margin="0,0,8,0"/><TextBlock Text="New chat"/></StackPanel></Button><Button Name="More" Style="{StaticResource quick}" ToolTip="All actions (Ctrl+K)"><StackPanel Orientation="Horizontal"><TextBlock Text="Actions"/><Border Background="#15324A" CornerRadius="4" Padding="5,1" Margin="9,0,0,0"><TextBlock Foreground="#AED7F0" FontSize="11" Text="Ctrl K"/></Border></StackPanel></Button></StackPanel>
+  <Border Name="Composer" Margin="78,540,78,0" Height="64" VerticalAlignment="Top" CornerRadius="23" BorderThickness="1.25" Background="#0D1B2D">
+   <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="1,.2"><GradientStop Color="#4A97AE" Offset="0"/><GradientStop Color="#2B4A6D" Offset=".53"/><GradientStop Color="#6668A0" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
+   <Grid Margin="12,0,10,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition/><ColumnDefinition Width="50"/><ColumnDefinition Width="44"/></Grid.ColumnDefinitions>
+    <Button Name="Talk" Style="{StaticResource icon}" Content="&#xE720;" Foreground="#8FDCFF" FontSize="20" ToolTip="Talk"/>
+    <Grid Grid.Column="1" Margin="10,0">
+     <TextBlock Name="Placeholder" Text="Ask Jarvis anything…" FontSize="16" Foreground="#93A5C3" IsHitTestVisible="False"/>
+     <TextBox Name="Input" BorderThickness="0" Foreground="#F1F5FF" Background="Transparent" CaretBrush="White" FontSize="16" VerticalContentAlignment="Center" MaxLength="4000" Padding="0" FocusVisualStyle="{x:Null}"/>
+    </Grid>
+    <Button Grid.Column="2" Name="Stop" Style="{StaticResource icon}" Content="&#xE71A;" FontSize="15" ToolTip="Silence Jarvis" Visibility="Collapsed"/>
+    <Button Name="Send" Grid.Column="3" Height="42" Width="42" Padding="5" ToolTip="Send (Enter)">
+     <Button.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#86F5FF" Offset="0"/><GradientStop Color="#55A8FF" Offset="1"/></LinearGradientBrush></Button.Background>
+     <Path Data="M1,10 L9,2 17,10 M9,2 L9,19" Stroke="#07142D" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+    </Button>
+   </Grid>
+  </Border>
+  <Border Background="#B1081220" VerticalAlignment="Bottom" Height="59" BorderThickness="0,1,0,0" BorderBrush="#203043" CornerRadius="0,0,21,21"/>
+  <Grid Height="42" VerticalAlignment="Bottom" Margin="24,0,24,8">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+   <Button Name="Music" HorizontalAlignment="Left" ToolTip="Open Apple Music controls"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8D6;" Foreground="#9EC5FF" FontSize="18"/><TextBlock Name="Track" Text="Apple Music" Margin="9,0,0,0" MaxWidth="345" TextTrimming="CharacterEllipsis" FontSize="13"/></StackPanel></Button>
+   <Button Name="PlayPause" Style="{StaticResource icon}" Content="&#xE768;" FontSize="14" ToolTip="Play or pause Apple Music" Visibility="Collapsed"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Name="Mic" ToolTip="Turn the microphone on or off and restart the engine"><StackPanel Orientation="Horizontal"><TextBlock Name="MicIcon" FontFamily="Segoe MDL2 Assets" Text="&#xE720;" FontSize="15"/><TextBlock Name="MicLabel" Text="Mic on" Margin="8,0,0,0" FontSize="13"/></StackPanel></Button>
+    <Border Width="1" Height="14" Margin="7,0" Background="#2B3850"/>
+    <Button Name="Speak" ToolTip="Read typed replies aloud"><StackPanel Orientation="Horizontal"><TextBlock Name="VoiceIcon" FontFamily="Segoe MDL2 Assets" Text="&#xE767;" FontSize="15"/><TextBlock Name="VoiceLabel" Text="Read aloud" Margin="8,0,0,0" FontSize="13"/></StackPanel></Button>
+   </StackPanel>
+  </Grid>
+  </Grid>
+  <Grid Name="Shade" Background="#D6040914" Margin="1,1" Visibility="Collapsed">
+   <Border Name="Panel" Width="568" MaxHeight="618" VerticalAlignment="Center" Background="#0B192A" CornerRadius="22" BorderThickness="1" BorderBrush="#34566E" Padding="24">
+    <DockPanel LastChildFill="True">
+     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16"><Button Name="Back" DockPanel.Dock="Right" Style="{StaticResource icon}" Content="&#xE8BB;" ToolTip="Back"/><TextBlock Name="Title" FontSize="23" FontWeight="SemiBold"/></DockPanel>
+     <StackPanel Name="Actions" DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+     <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" MaxHeight="457"><StackPanel Name="Contents"/></ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Border>
+</Grid>
+

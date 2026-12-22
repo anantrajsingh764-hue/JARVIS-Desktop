@@ -1,0 +1,371 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="404" UseLayoutRounding="True" SnapsToDevicePixels="True"
+      TextElement.Foreground="#F5FAFF"
+      TextElement.FontFamily="Segoe UI Variable Text, Segoe UI, Nirmala UI"
+      TextOptions.TextFormattingMode="Ideal"
+      TextOptions.TextRenderingMode="ClearType">
+ <Grid.Resources>
+  <Style x:Key="AuroraIconBtn" TargetType="Button">
+   <Setter Property="Foreground" Value="#A8BDCE"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Width" Value="30"/>
+   <Setter Property="Height" Value="30"/>
+   <Setter Property="Padding" Value="4"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="bg" CornerRadius="15" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="bg" Property="Background" Value="#248BE9FF"/>
+        <Setter Property="Foreground" Value="#F5FAFF"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Opacity" Value="0.65"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="5"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ScrollBar">
+      <Grid Width="5" Background="Transparent">
+       <Track Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+        <Track.DecreaseRepeatButton><RepeatButton Opacity="0" Focusable="False" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+        <Track.Thumb>
+         <Thumb MinHeight="18" Cursor="Hand">
+          <Thumb.Template>
+           <ControlTemplate TargetType="Thumb">
+            <Border CornerRadius="2.5" Width="4" Background="#4D8BE9FF"/>
+           </ControlTemplate>
+          </Thumb.Template>
+         </Thumb>
+        </Track.Thumb>
+        <Track.IncreaseRepeatButton><RepeatButton Opacity="0" Focusable="False" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+       </Track>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Grid.Resources>
+
+ <!-- Outer Margin provides breathing room for subtle shadow -->
+ <Border Name="AuroraOuterBorder" Margin="6" CornerRadius="24" BorderThickness="1.15" BorderBrush="#468BE9FF">
+  <Border.Background>
+   <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+    <GradientStop Color="#CC0B1E33" Offset="0"/>
+    <GradientStop Color="#CC081525" Offset="0.52"/>
+    <GradientStop Color="#D6071422" Offset="1"/>
+   </LinearGradientBrush>
+  </Border.Background>
+  <Border.Effect>
+   <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.42" Color="#020812"/>
+  </Border.Effect>
+
+  <Grid Name="AuroraContentRoot" Margin="20,16,20,18">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/> <!-- Header -->
+    <RowDefinition Height="Auto"/> <!-- Hero Orb + Ribbons + Waveform -->
+    <RowDefinition Height="Auto"/> <!-- Status & Conversation Card -->
+    <RowDefinition Height="Auto"/> <!-- Live Task Card (collapsed when idle) -->
+    <RowDefinition Height="Auto"/> <!-- Music Card (collapsed when inactive) -->
+    <RowDefinition Height="Auto"/> <!-- Telemetry Bar -->
+    <RowDefinition Height="Auto"/> <!-- Composer Bar -->
+   </Grid.RowDefinitions>
+
+   <!-- A. HEADER -->
+   <Grid Name="AuroraDragHeader" Grid.Row="0" Height="32" Background="Transparent" Cursor="SizeAll">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+     <!-- 4-Point AI Sparkle Vector Icon -->
+     <Viewbox Width="18" Height="18" Margin="0,0,9,0">
+      <Canvas Width="24" Height="24">
+       <Path Data="M12,2 L14.4,9.6 L22,12 L14.4,14.4 L12,22 L9.6,14.4 L2,12 L9.6,9.6 Z" Fill="#00E5FF"/>
+      </Canvas>
+     </Viewbox>
+     <TextBlock Text="JARVIS" FontSize="15.5" FontWeight="SemiBold" Foreground="#F5FAFF" VerticalAlignment="Center"/>
+     <Border Margin="7,0,0,0" Padding="6,1.5" CornerRadius="7" Background="#1D00E5FF" BorderBrush="#3800E5FF" BorderThickness="0.8" VerticalAlignment="Center">
+      <TextBlock Text="6.0" FontSize="10.5" FontWeight="SemiBold" Foreground="#8BE9FF"/>
+     </Border>
+     <TextBlock Name="AuroraBootText" Text="" FontSize="10.5" Foreground="#8BE9FF" Margin="10,0,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Button Name="AuroraPinBtn" Style="{StaticResource AuroraIconBtn}" ToolTip="Pin panel (keep expanded)" Margin="0,0,2,0">
+      <Viewbox Width="14" Height="14">
+       <Canvas Width="24" Height="24">
+        <Path Name="AuroraPinGlyph" Data="M16,3 L21,8 L19,10 L17,8 L13,12 L15,17 L13,19 L9,15 L4,20 L3,19 L8,14 L4,10 L6,8 L11,10 L15,6 L13,4 Z"
+              Stroke="#A8BDCE" StrokeThickness="1.7" StrokeLineJoin="Round" Fill="Transparent"/>
+       </Canvas>
+      </Viewbox>
+     </Button>
+     <Button Name="AuroraCollapseBtn" Style="{StaticResource AuroraIconBtn}" ToolTip="Collapse to compact Orb" Margin="0,0,2,0">
+      <Viewbox Width="13" Height="13">
+       <Canvas Width="24" Height="24">
+        <Line X1="5" Y1="12" X2="19" Y2="12" Stroke="#A8BDCE" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+       </Canvas>
+      </Viewbox>
+     </Button>
+     <Button Name="AuroraSettingsBtn" Style="{StaticResource AuroraIconBtn}" ToolTip="Aurora Settings">
+      <Viewbox Width="15" Height="15">
+       <Canvas Width="24" Height="24">
+        <Path Data="M12,15 A3,3 0 1 1 11.99,15 M19.4,15 A1.65,1.65 0 0 0 19.73,16.82 L19.79,16.88 A2,2 0 1 1 16.96,19.71 L16.9,19.65 A1.65,1.65 0 0 0 15.08,19.32 A1.65,1.65 0 0 0 14.08,20.83 V21 A2,2 0 1 1 10.08,21 V20.91 A1.65,1.65 0 0 0 9,19.4 A1.65,1.65 0 0 0 7.18,19.73 L7.12,19.79 A2,2 0 1 1 4.29,16.96 L4.35,16.9 A1.65,1.65 0 0 0 4.68,15.08 A1.65,1.65 0 0 0 3.17,14.08 H3 A2,2 0 1 1 3,10.08 H3.09 A1.65,1.65 0 0 0 4.6,9 A1.65,1.65 0 0 0 4.27,7.18 L4.21,7.12 A2,2 0 1 1 7.04,4.29 L7.1,4.35 A1.65,1.65 0 0 0 8.92,4.68 H9 A1.65,1.65 0 0 0 10,3.17 V3 A2,2 0 1 1 14,3 V3.09 A1.65,1.65 0 0 0 15,4.6 A1.65,1.65 0 0 0 16.82,4.27 L16.88,4.21 A2,2 0 1 1 19.71,7.04 L19.65,7.1 A1.65,1.65 0 0 0 19.32,8.92 V9 A1.65,1.65 0 0 0 20.83,10 H21 A2,2 0 1 1 21,14 H20.91 A1.65,1.65 0 0 0 19.4,15 Z"
+              Stroke="#A8BDCE" StrokeThickness="1.7" StrokeLineJoin="Round" Fill="Transparent"/>
+       </Canvas>
+      </Viewbox>
+     </Button>
+    </StackPanel>
+   </Grid>
+
+   <!-- B. PROCEDURAL 3D ORB + WIDE AURORA RIBBONS + WAVEFORM -->
+   <Grid Grid.Row="1" Margin="-20,2,-20,6">
+    <Grid.RowDefinitions>
+     <RowDefinition Height="Auto"/>
+     <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <Grid Name="AuroraHeroOrbBox" Grid.Row="0" Height="218" Background="Transparent" Cursor="Hand" ToolTip="Click to speak • Double-click to collapse • Scroll for volume">
+     <Image Name="AuroraHeroRibbonImg" Height="186" Stretch="Fill" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     <Image Name="AuroraHeroOrbImg" Width="212" Height="212" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Grid>
+    <Image Name="AuroraWaveImg" Grid.Row="1" Height="40" Margin="20,0,20,0" Stretch="Fill" IsHitTestVisible="False"/>
+   </Grid>
+
+   <!-- C. STATUS & LIVE CONVERSATION GLASS CARD -->
+   <Border Name="AuroraStatusCard" Grid.Row="2" CornerRadius="16" Background="#68071A2D" BorderBrush="#268BE9FF" BorderThickness="1" Padding="14,10" Margin="0,2,0,10">
+    <Grid>
+     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <DockPanel Grid.Row="0" Margin="0,0,0,6">
+      <Border Name="AuroraStateBadge" DockPanel.Dock="Left" CornerRadius="11" Background="#1D00E5FF" BorderBrush="#3800E5FF" BorderThickness="0.8" Padding="9,3.5">
+       <StackPanel Orientation="Horizontal">
+        <Ellipse Name="AuroraStateDot" Width="7" Height="7" Fill="#00E5FF" Margin="0,0,7,0"/>
+        <TextBlock Name="AuroraStateText" Text="Connecting" FontSize="12" FontWeight="SemiBold" Foreground="#00E5FF"/>
+       </StackPanel>
+      </Border>
+      <Button Name="AuroraReconnectBtn" DockPanel.Dock="Right" Visibility="Collapsed" Content="Reconnect" FontSize="11" Foreground="#00E5FF" Background="#1C00E5FF" BorderBrush="#4800E5FF" BorderThickness="0.8" Padding="9,2.5" Cursor="Hand" Margin="6,0,0,0"/>
+      <Button Name="AuroraStopSpeechBtn" DockPanel.Dock="Right" Visibility="Collapsed" Content="Stop" FontSize="11" Foreground="#FFB347" Background="#20FFB347" BorderBrush="#48FFB347" BorderThickness="0.8" Padding="9,2.5" Cursor="Hand" Margin="6,0,0,0"/>
+      <TextBlock Name="AuroraConnText" Text="" FontSize="10.5" Foreground="#7A96B0" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0,2,0" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+
+     <ScrollViewer Name="AuroraChatScroll" Grid.Row="1" MaxHeight="86" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Name="AuroraChatList"/>
+     </ScrollViewer>
+    </Grid>
+   </Border>
+
+   <!-- D. LIVE TASK VISUALISATION CARD -->
+   <Border Name="AuroraTaskCard" Grid.Row="3" Visibility="Collapsed" CornerRadius="16" Background="#701A140B" BorderBrush="#46FFB347" BorderThickness="1" Padding="14,10" Margin="0,0,0,10">
+    <Grid>
+     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <DockPanel Grid.Row="0" Margin="0,0,0,6">
+      <Button Name="AuroraTaskStopBtn" DockPanel.Dock="Right" Width="26" Height="26" Background="#24FFB347" BorderBrush="#66FFB347" BorderThickness="1" Cursor="Hand" ToolTip="Stop task">
+       <Button.Template>
+        <ControlTemplate TargetType="Button">
+         <Border CornerRadius="13" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+          <Rectangle Width="9" Height="9" RadiusX="1.5" RadiusY="1.5" Fill="#FFB347"/>
+         </Border>
+        </ControlTemplate>
+       </Button.Template>
+      </Button>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Name="AuroraTaskTitle" Text="Working on task" FontSize="12.5" FontWeight="SemiBold" Foreground="#F5FAFF" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+     </DockPanel>
+     <StackPanel Name="AuroraTaskSteps" Grid.Row="1"/>
+    </Grid>
+   </Border>
+
+   <!-- E. INTEGRATED MUSIC PLAYER CARD -->
+   <Border Name="AuroraMusicCard" Grid.Row="4" Visibility="Collapsed" CornerRadius="16" Background="#68071A2D" BorderBrush="#268BE9FF" BorderThickness="1" Padding="12,10" Margin="0,0,0,10">
+    <Grid>
+     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions>
+       <ColumnDefinition Width="48"/>
+       <ColumnDefinition Width="*"/>
+       <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Rounded Album Artwork -->
+      <Border Name="AuroraAlbumBox" Grid.Column="0" Width="46" Height="46" CornerRadius="10" Background="#122840" BorderBrush="#358BE9FF" BorderThickness="0.8">
+       <Grid>
+        <Viewbox Name="AuroraAlbumPlaceholder" Width="20" Height="20">
+         <Canvas Width="24" Height="24">
+          <Path Data="M9,18 V5 L21,3 V16 M9,18 A3,3 0 1 1 3,18 A3,3 0 0 1 9,18 M21,16 A3,3 0 1 1 15,16 A3,3 0 0 1 21,16"
+                Stroke="#8BE9FF" StrokeThickness="1.8" StrokeLineJoin="Round" Fill="Transparent"/>
+         </Canvas>
+        </Viewbox>
+        <Border Name="AuroraAlbumImgFill" CornerRadius="9.5"/>
+       </Grid>
+      </Border>
+
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="11,0,8,0">
+       <TextBlock Name="AuroraMusicTitle" Text="" FontSize="13.5" FontWeight="SemiBold" Foreground="#F5FAFF" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Name="AuroraMusicArtist" Text="" FontSize="11.5" Foreground="#A8BDCE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+
+      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+       <Button Name="AuroraPrevBtn" Style="{StaticResource AuroraIconBtn}" Width="28" Height="28" ToolTip="Previous track">
+        <Viewbox Width="13" Height="13">
+         <Canvas Width="24" Height="24">
+          <Path Data="M6,5 V19 M18,6 L9,12 L18,18 Z" Fill="#A8BDCE" Stroke="#A8BDCE" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+         </Canvas>
+        </Viewbox>
+       </Button>
+       <Button Name="AuroraPlayPauseBtn" Style="{StaticResource AuroraIconBtn}" Padding="0" Width="34" Height="34" Margin="4,0" ToolTip="Play or pause">
+        <Border CornerRadius="17" Width="32" Height="32" BorderThickness="1.3" BorderBrush="#00E5FF" Background="#2400E5FF">
+         <Viewbox Width="13" Height="13">
+          <Canvas Width="24" Height="24">
+           <Path Name="AuroraPlayGlyph" Data="M8,5 L19,12 L8,19 Z" Fill="#F5FAFF"/>
+          </Canvas>
+         </Viewbox>
+        </Border>
+       </Button>
+       <Button Name="AuroraNextBtn" Style="{StaticResource AuroraIconBtn}" Width="28" Height="28" ToolTip="Next track">
+        <Viewbox Width="13" Height="13">
+         <Canvas Width="24" Height="24">
+          <Path Data="M18,5 V19 M6,6 L15,12 L6,18 Z" Fill="#A8BDCE" Stroke="#A8BDCE" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+         </Canvas>
+        </Viewbox>
+       </Button>
+      </StackPanel>
+     </Grid>
+
+     <!-- Clickable Scrub Progress Bar -->
+     <Grid Grid.Row="1" Margin="0,9,0,0">
+      <Grid.RowDefinitions>
+       <RowDefinition Height="Auto"/>
+       <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Border Name="AuroraSeekTrack" Grid.Row="0" Height="10" Background="Transparent" Cursor="Hand" ToolTip="Click to seek">
+       <Grid VerticalAlignment="Center">
+        <Border Height="3.5" CornerRadius="1.75" Background="#24FFFFFF"/>
+        <Border Name="AuroraSeekFill" Height="3.5" CornerRadius="1.75" HorizontalAlignment="Left" Width="0">
+         <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+           <GradientStop Color="#00E5FF" Offset="0"/>
+           <GradientStop Color="#00F5D4" Offset="1"/>
+          </LinearGradientBrush>
+         </Border.Background>
+        </Border>
+       </Grid>
+      </Border>
+      <DockPanel Grid.Row="1" Margin="0,3,0,0">
+       <TextBlock Name="AuroraPosText" DockPanel.Dock="Left" Text="0:00" FontSize="10.5" Foreground="#A8BDCE"/>
+       <TextBlock Name="AuroraDurText" DockPanel.Dock="Right" Text="0:00" FontSize="10.5" Foreground="#A8BDCE" HorizontalAlignment="Right"/>
+      </DockPanel>
+     </Grid>
+    </Grid>
+   </Border>
+
+   <!-- F. COMPACT SYSTEM TELEMETRY BAR (CPU | GPU | RAM | BATTERY) -->
+   <Border Name="AuroraTelemCard" Grid.Row="5" CornerRadius="13" Background="#62071A2D" BorderBrush="#228BE9FF" BorderThickness="1" Padding="10,7" Margin="0,0,0,10">
+    <UniformGrid Columns="4">
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Viewbox Width="12" Height="12" Margin="0,0,5,0">
+       <Canvas Width="24" Height="24">
+        <Path Data="M7,7 H17 V17 H7 Z M9,2 V5 M15,2 V5 M9,19 V22 M15,19 V22 M2,9 H5 M2,15 H5 M19,9 H22 M19,15 H22" Stroke="#00E5FF" StrokeThickness="1.7" Fill="Transparent"/>
+       </Canvas>
+      </Viewbox>
+      <TextBlock Name="AuroraCpuText" Text="CPU --" FontSize="11" Foreground="#C8DCEB"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Viewbox Width="12" Height="12" Margin="0,0,5,0">
+       <Canvas Width="24" Height="24">
+        <Path Data="M3,6 H21 V16 H3 Z M7,10 H11 V12 H7 Z M14,11 A1.5,1.5 0 1 1 13.99,11 M7,19 H17" Stroke="#00E5FF" StrokeThickness="1.7" Fill="Transparent"/>
+       </Canvas>
+      </Viewbox>
+      <TextBlock Name="AuroraGpuText" Text="GPU --" FontSize="11" Foreground="#C8DCEB"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Viewbox Width="12" Height="12" Margin="0,0,5,0">
+       <Canvas Width="24" Height="24">
+        <Path Data="M4,7 H20 V15 H4 Z M8,7 V15 M12,7 V15 M16,7 V15 M6,18 H18" Stroke="#00E5FF" StrokeThickness="1.7" Fill="Transparent"/>
+       </Canvas>
+      </Viewbox>
+      <TextBlock Name="AuroraRamText" Text="RAM --" FontSize="11" Foreground="#C8DCEB"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Viewbox Width="12" Height="12" Margin="0,0,5,0">
+       <Canvas Width="24" Height="24">
+        <Path Data="M3,8 H18 V16 H3 Z M20,10 V14" Stroke="#00F5D4" StrokeThickness="1.7" Fill="Transparent"/>
+       </Canvas>
+      </Viewbox>
+      <TextBlock Name="AuroraBatText" Text="Bat --" FontSize="11" Foreground="#C8DCEB"/>
+     </StackPanel>
+    </UniformGrid>
+   </Border>
+
+   <!-- G. TEXT INPUT COMPOSER BAR -->
+   <Border Name="AuroraComposerBar" Grid.Row="6" Height="46" CornerRadius="23" Background="#760A1D30" BorderBrush="#388BE9FF" BorderThickness="1" Padding="15,0,6,0">
+    <Grid>
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="36"/>
+     </Grid.ColumnDefinitions>
+     <Grid Grid.Column="0" VerticalAlignment="Center">
+      <TextBlock Name="AuroraInputPlaceholder" Text="Ask Jarvis..." FontSize="13.5" Foreground="#88A4BE" IsHitTestVisible="False" VerticalAlignment="Center"/>
+      <TextBox Name="AuroraInputBox" BorderThickness="0" Background="Transparent" Foreground="#F5FAFF" CaretBrush="#00E5FF" FontSize="13.5" VerticalContentAlignment="Center" MaxLength="4000" Padding="0" FocusVisualStyle="{x:Null}"/>
+     </Grid>
+     <Button Name="AuroraMicCircleBtn" Grid.Column="1" Style="{StaticResource AuroraIconBtn}" Padding="0" Width="34" Height="34" ToolTip="Speak to Jarvis">
+      <Border Name="AuroraMicRim" CornerRadius="17" Width="34" Height="34">
+       <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+         <GradientStop Color="#00E5FF" Offset="0"/>
+         <GradientStop Color="#00B8D9" Offset="1"/>
+        </LinearGradientBrush>
+       </Border.Background>
+       <Viewbox Width="16" Height="16">
+        <Canvas Width="24" Height="24">
+         <Path Name="AuroraMicGlyph" Data="M12,3 A3,3 0 0 1 15,6 V11 A3,3 0 0 1 9,11 V6 A3,3 0 0 1 12,3 M6,11 A6,6 0 0 0 18,11 M12,17 V21 M9,21 H15"
+               Stroke="#071A2D" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+        </Canvas>
+       </Viewbox>
+      </Border>
+     </Button>
+    </Grid>
+   </Border>
+
+   <!-- GLASS SETTINGS OVERLAY INSIDE PANEL -->
+   <Border Name="AuroraSettingsShade" Grid.RowSpan="7" Visibility="Collapsed" Margin="-14,-10,-14,-12" CornerRadius="20" Background="#F6071422" BorderBrush="#528BE9FF" BorderThickness="1.1" Padding="16">
+    <DockPanel LastChildFill="True">
+     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <Button Name="AuroraSettingsCloseBtn" DockPanel.Dock="Right" Style="{StaticResource AuroraIconBtn}" ToolTip="Close Settings">
+       <Viewbox Width="13" Height="13">
+        <Canvas Width="24" Height="24">
+         <Path Data="M6,6 L18,18 M18,6 L6,18" Stroke="#A8BDCE" StrokeThickness="2" StrokeStartLineCap="Round"/>
+        </Canvas>
+       </Viewbox>
+      </Button>
+      <TextBlock Text="Aurora Settings" FontSize="15" FontWeight="SemiBold" Foreground="#F5FAFF" VerticalAlignment="Center"/>
+     </DockPanel>
+     <WrapPanel Name="AuroraSettingsTabs" DockPanel.Dock="Top" Margin="0,0,0,8"/>
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Name="AuroraSettingsBody"/>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </Border>
+</Grid>
+

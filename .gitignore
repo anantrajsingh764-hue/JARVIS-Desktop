@@ -57,3 +57,17 @@ Desktop.ini
 *.rar
 *.bak
 backups/
+
+# Fusion local runtime and device data
+data/
+secret.json
+*.jsonl
+*.sqlite3*
+.venv*/
+capture*/
+preview*/
+screenshots*/
+*.wav
+*.pcm
+*.mp4
+*.dmp
